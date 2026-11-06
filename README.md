@@ -31,7 +31,8 @@ The core is a Python backend (FastAPI); the React frontend only displays its dat
 
 - [Architecture](docs/architecture.md): layers, design patterns, code structure, data handling, tests
 - [REST API](docs/api.md): endpoints with examples
-- [Design document](docs/designDocument.pdf) and the earlier [prototype](docs/software-desig-prototype.rar)
+- [Design document](docs/design-document.pdf): requirements, components, data model and design decisions
+- Prototype phase: [design](docs/prototype-design-document.pdf) and [prototype](docs/software-desig-prototype.rar)
 
 ## Requirements
 
