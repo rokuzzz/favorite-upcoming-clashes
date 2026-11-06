@@ -22,7 +22,8 @@ API clients       app/clients/            LiigaClient, FmiClient: HTTP + convers
 External APIs                             liiga.fi, opendata.fmi.fi (later: Digitraffic)
 ```
 
-The design document (`designDocument.pdf`) shows the same structure: its *handlers* are the API clients, the *main
+The [design document](design-document.pdf) describes this structure in detail. The prototype phase diagram
+([prototype-design-document.pdf](prototype-design-document.pdf)) already had the same shape: its *handlers* are the API clients, the *main
 program* is the service layer, and *data processing and visualization* is split between the API routes and the React UI.
 
 ## Design patterns
