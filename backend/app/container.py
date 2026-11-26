@@ -13,6 +13,7 @@ from app.repositories.fmi_weather_repository import FmiWeatherRepository
 from app.repositories.liiga_repository import LiigaRepository
 from app.repositories.preferences_repository import PreferencesRepository
 from app.repositories.digitraffic_repository import DigitrafficRepository
+from app.clients.digitraffic_client import DigitrafficClient
 from app.services.match_service import MatchService
 from app.services.settings_service import SettingsService
 from app.services.weather_service import WeatherService
