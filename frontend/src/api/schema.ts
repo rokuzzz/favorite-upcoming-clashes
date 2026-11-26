@@ -95,6 +95,18 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         /**
+         * CameraPreset
+         * @description One camera direction at a station. measured_time is None until the latest data is fetched.
+         */
+        CameraPreset: {
+            /** Id */
+            id: string;
+            /** Imageurl */
+            imageUrl: string;
+            /** Measuredtime */
+            measuredTime: string | null;
+        };
+        /**
          * DataSource
          * @description An optional data source the user can show or hide.
          */
@@ -166,6 +178,7 @@ export interface components {
             isHome: boolean;
             venue: components["schemas"]["Venue"];
             weather: components["schemas"]["WeatherForecast"] | null;
+            camera: components["schemas"]["WeatherCamera"] | null;
         };
         /** ValidationError */
         ValidationError: {
@@ -190,6 +203,25 @@ export interface components {
             latitude: number | null;
             /** Longitude */
             longitude: number | null;
+        };
+        /**
+         * WeatherCamera
+         * @description What the UI shows: either the camera images or available=False with a message.
+         */
+        WeatherCamera: {
+            /** Available */
+            available: boolean;
+            /** Message */
+            message: string | null;
+            /** Stationname */
+            stationName: string | null;
+            /** Distancekm */
+            distanceKm: number | null;
+            /**
+             * Presets
+             * @default []
+             */
+            presets: components["schemas"]["CameraPreset"][];
         };
         /**
          * WeatherForecast

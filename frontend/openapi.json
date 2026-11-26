@@ -193,6 +193,38 @@
   },
   "components": {
     "schemas": {
+      "CameraPreset": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "imageUrl": {
+            "type": "string",
+            "title": "Imageurl"
+          },
+          "measuredTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measuredtime"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "imageUrl",
+          "measuredTime"
+        ],
+        "title": "CameraPreset",
+        "description": "One camera direction at a station. measured_time is None until the latest data is fetched."
+      },
       "DataSource": {
         "properties": {
           "key": {
@@ -362,6 +394,16 @@
                 "type": "null"
               }
             ]
+          },
+          "camera": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WeatherCamera"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -372,7 +414,8 @@
           "opponent",
           "isHome",
           "venue",
-          "weather"
+          "weather",
+          "camera"
         ],
         "title": "UpcomingMatch",
         "description": "A match seen from the chosen team's point of view, plus data from the requested data sources."
@@ -458,6 +501,65 @@
           "longitude"
         ],
         "title": "Venue"
+      },
+      "WeatherCamera": {
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "stationName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stationname"
+          },
+          "distanceKm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distancekm"
+          },
+          "presets": {
+            "items": {
+              "$ref": "#/components/schemas/CameraPreset"
+            },
+            "type": "array",
+            "title": "Presets",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "available",
+          "message",
+          "stationName",
+          "distanceKm",
+          "presets"
+        ],
+        "title": "WeatherCamera",
+        "description": "What the UI shows: either the camera images or available=False with a message."
       },
       "WeatherForecast": {
         "properties": {
