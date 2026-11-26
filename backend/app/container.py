@@ -12,9 +12,11 @@ from app.repositories.cache import TtlCache
 from app.repositories.fmi_weather_repository import FmiWeatherRepository
 from app.repositories.liiga_repository import LiigaRepository
 from app.repositories.preferences_repository import PreferencesRepository
+from app.repositories.digitraffic_repository import DigitrafficRepository
 from app.services.match_service import MatchService
 from app.services.settings_service import SettingsService
 from app.services.weather_service import WeatherService
+from app.services.camera_service import CameraService
 
 
 @dataclass
@@ -27,8 +29,9 @@ def build_services(http: httpx.AsyncClient, preferences_file: Path = config.PREF
     cache = TtlCache()
     liiga = LiigaRepository(LiigaClient(http), cache)
     weather = WeatherService(FmiWeatherRepository(FmiClient(http), cache))
+    camera = CameraService(DigitrafficRepository(DigitrafficClient(http), cache))
     return Services(
         # Optional data sources per match. A new source is added to this list; MatchService does not change.
-        match_service=MatchService(liiga, enrichers=[weather]),
+        match_service=MatchService(liiga, enrichers=[weather, camera]),
         settings_service=SettingsService(PreferencesRepository(preferences_file)),
     )

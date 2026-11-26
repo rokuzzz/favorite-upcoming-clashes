@@ -15,6 +15,15 @@ BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 )
 
+DIGITRAFFIC_BASE_URL = "https://tie.digitraffic.fi/api/weathercam/v1"
+DIGITRAFFIC_IMAGE_URL = "https://weathercam.digitraffic.fi"
+DIGITRAFFIC_USER = "yourname/liiga-fan-app 1.0"  # Digitraffic wants clients to identify themselves
+CAMERA_MAX_DISTANCE_KM = 25.0  # cameras are along roads, so the nearest one may be far from the rink
+
+STATIONS_TTL_S = 12 * 3600  # station metadata rarely changes
+CAMERA_IMAGE_TTL_S = 5 * 60
+
+
 HTTP_TIMEOUT_S = 20.0
 LOCAL_TZ = ZoneInfo("Europe/Helsinki")
 

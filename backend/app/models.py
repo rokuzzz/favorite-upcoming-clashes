@@ -72,6 +72,35 @@ class WeatherForecast(ApiModel):
     def unavailable(cls, message: str) -> "WeatherForecast":
         return cls(available=False, message=message)
 
+class CameraPreset(ApiModel):
+    """One camera direction at a station. measured_time is None until the latest data is fetched."""
+
+    id: str
+    image_url: str
+    measured_time: datetime | None = None  # UTC
+
+
+class CameraStation(ApiModel):
+    id: str
+    name: str
+    latitude: float
+    longitude: float
+    presets: list[CameraPreset]
+
+
+class WeatherCamera(ApiModel):
+    """What the UI shows: either the camera images or available=False with a message."""
+
+    available: bool
+    message: str | None = None
+    station_name: str | None = None
+    distance_km: float | None = None
+    presets: list[CameraPreset] = []
+
+    @classmethod
+    def unavailable(cls, message: str) -> "WeatherCamera":
+        return cls(available=False, message=message)
+
 
 class UpcomingMatch(ApiModel):
     """A match seen from the chosen team's point of view, plus data from the requested data sources."""
@@ -83,6 +112,7 @@ class UpcomingMatch(ApiModel):
     is_home: bool
     venue: Venue
     weather: WeatherForecast | None = None  # filled by the "weather" data source
+    camera: WeatherCamera | None = None # filled by the "camera" data source
 
 
 class MatchesResponse(ApiModel):
