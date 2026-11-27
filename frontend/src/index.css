@@ -203,16 +203,14 @@
   }
 }
 
-
-
 @property --team-glow {
-  syntax: "<color>";
+  syntax: '<color>';
   inherits: true;
   initial-value: #8b5cf6;
 }
 
 @property --team-glow-secondary {
-  syntax: "<color>";
+  syntax: '<color>';
   inherits: true;
   initial-value: #3b82f6;
 }
@@ -257,11 +255,7 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(
-      ellipse at 30% 40%,
-      color-mix(in srgb, var(--team-glow) 38%, transparent),
-      transparent 45%
-    ),
+    radial-gradient(ellipse at 30% 40%, color-mix(in srgb, var(--team-glow) 38%, transparent), transparent 45%),
     radial-gradient(
       ellipse at 70% 60%,
       color-mix(in srgb, var(--team-glow-secondary) 35%, transparent),

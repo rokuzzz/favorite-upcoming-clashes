@@ -1,4 +1,3 @@
-
 import { Star } from 'lucide-react'
 
 import type { Horizon, Team } from '@/api/types'
@@ -34,11 +33,7 @@ export function Controls({
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <span className="text-sm font-medium">Team</span>
-        <TeamWheel
-          teams={teams}
-          teamId={teamId}
-          onTeamChange={onTeamChange}
-        />
+        <TeamWheel teams={teams} teamId={teamId} onTeamChange={onTeamChange} />
       </div>
 
       <div className="flex flex-wrap items-end gap-6">
@@ -60,9 +55,7 @@ export function Controls({
             variant="outline"
             aria-label="Time horizon"
             value={[String(horizon)]}
-            onValueChange={(values) =>
-              values[0] && onHorizonChange(Number(values[0]) as Horizon)
-            }
+            onValueChange={(values) => values[0] && onHorizonChange(Number(values[0]) as Horizon)}
           >
             {HORIZONS.map((days) => (
               <ToggleGroupItem key={days} value={String(days)}>

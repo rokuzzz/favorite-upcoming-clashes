@@ -1,4 +1,3 @@
-
 import { useState, type CSSProperties } from 'react'
 
 import { useMatches } from '@/features/matches/queries'
@@ -11,7 +10,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
 
-const DATA_SOURCES = ['weather','camera']
+const DATA_SOURCES = ['weather', 'camera']
 
 const TEAM_COLORS: [string, string][] = [
   ['#ef4444', '#f97316'],
@@ -24,7 +23,7 @@ const TEAM_COLORS: [string, string][] = [
   ['#003d16', '#14b8a6'],
   ['#ffffff', '#d946ef'],
   ['#ff7b00', '#9316f9'],
-   ['#f4ff57', '#0099ff'],
+  ['#f4ff57', '#0099ff'],
 ]
 
 type BackgroundStyle = CSSProperties & {
@@ -73,9 +72,7 @@ export default function App() {
     >
       <header>
         <h1 className="text-3xl font-bold">Favorite Upcoming Clashes</h1>
-        <p className="text-muted-foreground">
-          Upcoming Liiga games of your favourite team.
-        </p>
+        <p className="text-muted-foreground">Upcoming Liiga games of your favourite team.</p>
       </header>
 
       {teams.error && (
@@ -109,9 +106,7 @@ export default function App() {
       )}
 
       {!preferences.isPending && teamId === null && (
-        <p className="text-muted-foreground">
-          Choose a team to see its upcoming games.
-        </p>
+        <p className="text-muted-foreground">Choose a team to see its upcoming games.</p>
       )}
 
       {matches.error && (
@@ -133,22 +128,14 @@ export default function App() {
       )}
 
       {matches.data && (
-        <section
-          className={cn(
-            'flex flex-col gap-4 transition-opacity',
-            matches.isPlaceholderData && 'opacity-50',
-          )}
-        >
+        <section className={cn('flex flex-col gap-4 transition-opacity', matches.isPlaceholderData && 'opacity-50')}>
           <h2 className="text-xl font-semibold">
             {matches.data.team.name}: {matches.data.matches.length} game
-            {matches.data.matches.length === 1 ? '' : 's'} in the next{' '}
-            {matches.data.horizonDays} days
+            {matches.data.matches.length === 1 ? '' : 's'} in the next {matches.data.horizonDays} days
           </h2>
 
           {matches.data.matches.length === 0 ? (
-            <p className="text-muted-foreground">
-              No games in this period. Try a longer time horizon.
-            </p>
+            <p className="text-muted-foreground">No games in this period. Try a longer time horizon.</p>
           ) : (
             <div className="grid gap-4 md:grid-cols-2">
               {matches.data.matches.map((match) => (

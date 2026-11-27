@@ -1,4 +1,3 @@
-
 import type { Team } from '@/api/types'
 
 interface TeamWheelProps {
@@ -40,22 +39,13 @@ export function TeamWheel({ teams, teamId, onTeamChange }: TeamWheelProps) {
                 zIndex: Math.round(depth * 10),
                 opacity: 0.55 + depth * 0.45,
                 transform: `translate(-50%, -50%) scale(${scale}) rotateY(${(0.5 - depth) * 35}deg)`,
-                boxShadow: selected
-                  ? '0 0 28px #a78bfa99, 0 10px 25px #0008'
-                  : '0 8px 20px #0008',
+                boxShadow: selected ? '0 0 28px #a78bfa99, 0 10px 25px #0008' : '0 8px 20px #0008',
               }}
             >
               {team.logoUrl ? (
-                <img
-                  src={team.logoUrl}
-                  alt={team.name}
-                  draggable={false}
-                  className="size-full object-contain"
-                />
+                <img src={team.logoUrl} alt={team.name} draggable={false} className="size-full object-contain" />
               ) : (
-                <span className="text-center text-[10px] font-bold text-black">
-                  {team.name}
-                </span>
+                <span className="text-center text-[10px] font-bold text-black">{team.name}</span>
               )}
             </button>
           )
