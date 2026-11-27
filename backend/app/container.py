@@ -6,19 +6,18 @@ from pathlib import Path
 import httpx
 
 from app import config
+from app.clients.digitraffic_client import DigitrafficClient
 from app.clients.fmi_client import FmiClient
 from app.clients.liiga_client import LiigaClient
-from app.clients.digitraffic_client import DigitrafficClient
 from app.repositories.cache import TtlCache
+from app.repositories.digitraffic_repository import DigitrafficRepository
 from app.repositories.fmi_weather_repository import FmiWeatherRepository
 from app.repositories.liiga_repository import LiigaRepository
 from app.repositories.preferences_repository import PreferencesRepository
-from app.repositories.digitraffic_repository import DigitrafficRepository
-from app.clients.digitraffic_client import DigitrafficClient
+from app.services.camera_service import CameraService
 from app.services.match_service import MatchService
 from app.services.settings_service import SettingsService
 from app.services.weather_service import WeatherService
-from app.services.camera_service import CameraService
 
 
 @dataclass

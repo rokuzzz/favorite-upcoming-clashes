@@ -72,6 +72,7 @@ class WeatherForecast(ApiModel):
     def unavailable(cls, message: str) -> "WeatherForecast":
         return cls(available=False, message=message)
 
+
 class CameraPreset(ApiModel):
     """One camera direction at a station. measured_time is None until the latest data is fetched."""
 
@@ -112,7 +113,7 @@ class UpcomingMatch(ApiModel):
     is_home: bool
     venue: Venue
     weather: WeatherForecast | None = None  # filled by the "weather" data source
-    camera: WeatherCamera | None = None # filled by the "camera" data source
+    camera: WeatherCamera | None = None  # filled by the "camera" data source
 
 
 class MatchesResponse(ApiModel):

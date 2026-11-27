@@ -17,12 +17,9 @@ BROWSER_USER_AGENT = (
 
 DIGITRAFFIC_BASE_URL = "https://tie.digitraffic.fi/api/weathercam/v1"
 DIGITRAFFIC_IMAGE_URL = "https://weathercam.digitraffic.fi"
-DIGITRAFFIC_USER = "yourname/liiga-fan-app 1.0"  # Digitraffic wants clients to identify themselves
+# Digitraffic asks every client to identify itself in the Digitraffic-User header ("organisation/app").
+DIGITRAFFIC_USER = "TUNI/FavoriteUpcomingClashes"
 CAMERA_MAX_DISTANCE_KM = 25.0  # cameras are along roads, so the nearest one may be far from the rink
-
-STATIONS_TTL_S = 12 * 3600  # station metadata rarely changes
-CAMERA_IMAGE_TTL_S = 5 * 60
-
 
 HTTP_TIMEOUT_S = 20.0
 LOCAL_TZ = ZoneInfo("Europe/Helsinki")
@@ -33,6 +30,8 @@ ALLOWED_HORIZONS = (7, 14, 21)
 TEAMS_TTL_S = 6 * 3600
 SCHEDULE_TTL_S = 15 * 60
 FORECAST_TTL_S = 60 * 60  # fresh enough for games later today, few requests to FMI
+STATIONS_TTL_S = 12 * 3600  # camera stations rarely change
+CAMERA_IMAGE_TTL_S = 5 * 60  # cameras take a new image every few minutes
 
 # User preferences (favourite team) are stored in this JSON file.
 PREFERENCES_FILE = Path(__file__).resolve().parent.parent / "data" / "preferences.json"
