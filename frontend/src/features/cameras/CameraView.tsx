@@ -4,6 +4,15 @@ import { Camera } from 'lucide-react'
 import type { WeatherCamera } from '@/api/types'
 import { Button } from '@/components/ui/button'
 
+// Like match times, image times are shown in Finnish time, whatever the viewer's own time zone is.
+const imageTimeFormat = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Helsinki',
+  day: 'numeric',
+  month: 'short',
+  hour: '2-digit',
+  minute: '2-digit',
+})
+
 // The image of the road weather camera nearest to the arena, hidden until the user opens it.
 export function CameraView({ camera }: { camera: WeatherCamera }) {
   const [visible, setVisible] = useState(false)
@@ -48,7 +57,10 @@ export function CameraView({ camera }: { camera: WeatherCamera }) {
             />
 
             {preset.measuredTime && (
-              <figcaption className="text-xs">Updated {new Date(preset.measuredTime).toLocaleString()}</figcaption>
+              <figcaption className="text-xs">
+                Taken{' '}
+                <time dateTime={preset.measuredTime}>{imageTimeFormat.format(new Date(preset.measuredTime))}</time>
+              </figcaption>
             )}
           </figure>
         </div>
