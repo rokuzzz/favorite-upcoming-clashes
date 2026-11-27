@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { cn } from '@/lib/utils'
-import { TeamWheel } from '@/features/teams/TeamWheel'
+import { TeamWheel, TeamWheelSkeleton } from '@/features/teams/TeamWheel'
 
 interface ControlsProps {
   teams: Team[]
@@ -76,7 +76,7 @@ export function ControlsSkeleton() {
     <div className="flex flex-col gap-6" aria-hidden>
       <div className="flex flex-col gap-2">
         <Skeleton className="h-5 w-10" />
-        <Skeleton className="h-[230px] w-full max-w-[520px] rounded-xl" />
+        <TeamWheelSkeleton />
       </div>
 
       <div className="flex flex-wrap items-end gap-6">

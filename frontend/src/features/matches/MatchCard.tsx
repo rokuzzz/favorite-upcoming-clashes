@@ -46,7 +46,7 @@ export function MatchCard({ match }: { match: UpcomingMatch }) {
   )
 }
 
-// Placeholder with the same layout as MatchCard.
+// Placeholder with the same layout as MatchCard: logo, title, badge, time, venue, weather and the camera button.
 export function MatchCardSkeleton() {
   return (
     <Card aria-hidden>
@@ -61,6 +61,9 @@ export function MatchCardSkeleton() {
         <Skeleton className="h-4 w-36" />
         <Skeleton className="h-4 w-60" />
         <Skeleton className="h-4 w-52" />
+        <div className="mt-2 border-t pt-3">
+          <Skeleton className="h-7 w-52 rounded-lg" />
+        </div>
       </CardContent>
     </Card>
   )
