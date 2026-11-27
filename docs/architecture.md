@@ -73,14 +73,15 @@ frontend/src/
 ├── api/                 client.ts (fetch), types.ts, schema.ts (generated): shared by all features
 ├── features/            one folder per feature: components + TanStack Query hooks
 │   ├── matches/         Controls, MatchCard (+ skeletons), useMatches, dates in Finnish time
-│   ├── teams/           useTeams
+│   ├── teams/           TeamWheel, useTeams
 │   ├── preferences/     usePreferences, useSavePreferences
-│   └── weather/         WeatherInfo, FMI weather symbols
+│   ├── weather/         WeatherInfo, FMI weather symbols
+│   └── cameras/         CameraView: nearest camera image, taken time in Finnish time
 ├── components/ui/       shadcn/ui components (generated)
 └── lib/                 utils.ts
 ```
 
-A new data source gets its own feature folder, e.g. `features/cameras/`.
+A new data source gets its own feature folder, like `features/weather/` and `features/cameras/`.
 
 ## Data handling
 
