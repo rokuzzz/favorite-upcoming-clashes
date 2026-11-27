@@ -57,11 +57,14 @@ export function MatchCardSkeleton() {
           <Skeleton className="h-5 w-12 rounded-full" />
         </div>
       </CardHeader>
-      <CardContent className="flex flex-col gap-2">
-        <Skeleton className="h-4 w-36" />
-        <Skeleton className="h-4 w-60" />
-        <Skeleton className="h-4 w-52" />
-        <div className="mt-2 border-t pt-3">
+      {/* Same spacing as the real card; each bar sits in a row as tall as a line of text. */}
+      <CardContent className="flex flex-col gap-1">
+        {['w-36', 'w-60', 'w-52'].map((barWidth) => (
+          <div key={barWidth} className="flex h-5 items-center">
+            <Skeleton className={`h-4 ${barWidth}`} />
+          </div>
+        ))}
+        <div className="mt-3 border-t pt-3">
           <Skeleton className="h-7 w-52 rounded-lg" />
         </div>
       </CardContent>

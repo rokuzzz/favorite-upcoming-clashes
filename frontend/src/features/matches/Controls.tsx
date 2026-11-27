@@ -83,7 +83,7 @@ export function ControlsSkeleton() {
         <Skeleton className="size-8 rounded-lg" />
         <div className="flex flex-col gap-2">
           <Skeleton className="h-5 w-24" />
-          <Skeleton className="h-8 w-60 rounded-lg" />
+          <Skeleton className="h-8 w-56 rounded-lg" />
         </div>
       </div>
     </div>

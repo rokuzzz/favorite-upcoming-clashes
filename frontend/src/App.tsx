@@ -120,11 +120,13 @@ export default function App() {
         </Alert>
       )}
 
-      {teamId !== null && matches.isPending && (
+      {/* Shown from the first frame: while preferences load, the saved favourite's games are probably coming. */}
+      {(preferences.isPending || (teamId !== null && matches.isPending)) && (
         <section className="flex flex-col gap-4" aria-busy>
           <Skeleton className="h-7 w-80" />
-          <div className="grid gap-4 md:grid-cols-2">
-            {[0, 1, 2, 3].map((i) => (
+          {/* Lower placeholders fade out, as if the list continued below the screen. */}
+          <div className="grid gap-4 [mask-image:linear-gradient(to_bottom,black_35%,transparent)] md:grid-cols-2">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
               <MatchCardSkeleton key={i} />
             ))}
           </div>
