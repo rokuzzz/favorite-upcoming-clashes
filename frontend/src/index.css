@@ -221,14 +221,8 @@ body,
   min-height: 100%;
 }
 
-html,
-body {
-  background: #080612;
-}
-
 body {
   min-height: 100vh;
-  color: #f5f0ff;
 }
 
 #root {

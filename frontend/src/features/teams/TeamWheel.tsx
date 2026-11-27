@@ -52,7 +52,7 @@ export function TeamWheel({ teams, teamId, onTeamChange }: TeamWheelProps) {
         })}
       </div>
 
-      <p className="mt-2 text-center text-sm font-semibold text-white">
+      <p className="mt-2 text-center text-sm font-semibold text-foreground">
         {teamId ? teams[activeIndex]?.name : 'Select a team'}
       </p>
     </div>
