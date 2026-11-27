@@ -59,6 +59,11 @@ From the repository root:
 npm install      # root tools (runs backend and frontend together)
 npm run setup    # backend dependencies, git hooks, frontend dependencies
 npm run dev      # backend on :8000 and frontend on :5173
+
+# might as well need to update npm to the 12.2.3 version by running: npm install -g npm@12.2.3
+# might also need to update node.js to the version 20. or higher by e.g. running: winget install Schniz.fnm
+# and then running: fnm install --use 26
+# might need to install uv by running: python -m pip install uv
 ```
 
 Open http://localhost:5173. The frontend forwards `/api/*` requests to the backend.
