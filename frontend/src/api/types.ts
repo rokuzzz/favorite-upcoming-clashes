@@ -9,6 +9,8 @@ export type Venue = Schemas['Venue']
 export type UpcomingMatch = Schemas['UpcomingMatch']
 export type MatchesResponse = Schemas['MatchesResponse']
 export type WeatherForecast = Schemas['WeatherForecast']
+export type WeatherCamera = Schemas['WeatherCamera']
+export type CameraPreset = Schemas['CameraPreset']
 // Used both as request body and response; the response variant (all fields present) is also a valid request.
 export type Preferences = Schemas['Preferences-Output']
 
