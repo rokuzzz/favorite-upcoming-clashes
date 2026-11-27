@@ -18,6 +18,7 @@ interface ControlsProps {
   onHorizonChange: (horizon: Horizon) => void
 }
 
+// Controlled component: shows the current choice and reports changes; the state lives in the parent.
 export function Controls({
   teams,
   teamId,
@@ -69,6 +70,7 @@ export function Controls({
   )
 }
 
+// Same shape and size as Controls, so nothing jumps when the real controls appear.
 export function ControlsSkeleton() {
   return (
     <div className="flex flex-col gap-6" aria-hidden>

@@ -6,6 +6,7 @@ interface TeamWheelProps {
   onTeamChange: (teamId: string) => void
 }
 
+// Team logos on a tilted ring; the chosen team turns to the front. Controlled like Controls.
 export function TeamWheel({ teams, teamId, onTeamChange }: TeamWheelProps) {
   if (!teams.length) return null
 

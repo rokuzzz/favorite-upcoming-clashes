@@ -10,8 +10,10 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
 
+// Optional data loaded with every match. Becomes the user's choice when data selection is added.
 const DATA_SOURCES = ['weather', 'camera']
 
+// Background glow colours; the next pair is used every time the user switches team.
 const TEAM_COLORS: [string, string][] = [
   ['#ef4444', '#f97316'],
   ['#3b82f6', '#06b6d4'],
@@ -41,6 +43,7 @@ export default function App() {
   const savePreferences = useSavePreferences()
 
   const favouriteTeamId = preferences.data?.favouriteTeamId ?? null
+  // Until the user picks a team, show the saved favourite.
   const teamId = chosenTeamId ?? favouriteTeamId
 
   const [teamGlow, teamGlowSecondary] = TEAM_COLORS[colorIndex]
@@ -105,6 +108,7 @@ export default function App() {
         )
       )}
 
+      {/* Wait for the saved favourite before asking the user to choose. */}
       {!preferences.isPending && teamId === null && (
         <p className="text-muted-foreground">Choose a team to see its upcoming games.</p>
       )}
@@ -128,6 +132,7 @@ export default function App() {
       )}
 
       {matches.data && (
+        // While another team or horizon loads, the previous list stays visible but dimmed.
         <section className={cn('flex flex-col gap-4 transition-opacity', matches.isPlaceholderData && 'opacity-50')}>
           <h2 className="text-xl font-semibold">
             {matches.data.team.name}: {matches.data.matches.length} game
