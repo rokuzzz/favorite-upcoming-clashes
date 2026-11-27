@@ -53,13 +53,32 @@ The backend serves JSON under `/api`. Field names are camelCase; times are ISO 8
 
 Only games that have not started, are between two Liiga teams and start within the horizon are returned, sorted by
 start time. `included` lists the data sources that were applied; unknown names in `include` are ignored. Without
-`include` the `weather` field is `null`. FMI forecasts about 10 days ahead; for later games `weather` is
+`include` the `weather` and `camera` fields are `null`. FMI forecasts about 10 days ahead; for later games `weather` is
 `{"available": false, "message": "Forecast not yet available", …}`.
+
+With `include=camera` each match also gets the nearest Digitraffic weather camera within 25 km:
+
+```json
+"camera": {
+  "available": true,
+  "message": null,
+  "stationName": "vt5_Mikkeli",
+  "distanceKm": 1.6,
+  "presets": [
+    { "id": "C0952201", "imageUrl": "https://weathercam.digitraffic.fi/C0952201.jpg", "measuredTime": "2026-11-27T10:02:13Z" }
+  ]
+}
+```
+
+If there is no camera near the arena, `camera` is `{"available": false, "message": "No weather camera near the arena", …}`.
 
 ## GET /api/data-sources
 
 ```json
-[{ "key": "weather", "label": "Weather forecast (FMI)" }]
+[
+  { "key": "weather", "label": "Weather forecast (FMI)" },
+  { "key": "camera", "label": "Weather camera (Digitraffic)" }
+]
 ```
 
 ## GET / PUT /api/preferences
