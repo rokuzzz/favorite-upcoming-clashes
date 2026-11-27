@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { cn } from '@/lib/utils'
-import { TeamWheel } from '@/features/matches/TeamWheel'
+import { TeamWheel } from '@/features/teams/TeamWheel'
 
 interface ControlsProps {
   teams: Team[]
